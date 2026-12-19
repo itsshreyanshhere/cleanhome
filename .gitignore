@@ -1,0 +1,26 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Signing key and its passwords: never committed. Keep your own backup of keystore/.
+keystore/
+# Build output: published as a GitHub Release instead.
+dist/*.apk
+
+# Personal photos. Only backdrops/sample/ (one photo, all metadata stripped) is shared.
+backdrops/*
+!backdrops/sample/
+docs/mockup/overlay/dusk.jpg
+docs/mockup/overlay/preview-sheet.png
+docs/mockup/overlay/preview-sheet-v2.png
+docs/screenshots/overlay-hidden-over-cleanhome.png
+docs/mockup/photos/
+docs/mockup/home-0*.png
+docs/mockup/v2-*.png
+docs/mockup/v3-*.png
+docs/mockup/final-*.png
+docs/mockup/home-all-photos.png
+docs/screenshots/redesign-*.png

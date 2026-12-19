@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Overlay chip redesign preview. 1920x1080 CSS px = a 1080p TV (1 dp = 2 px). -->
+<style>
+  @font-face { font-family: "RobotoTV"; src: url(Roboto-Regular.ttf); font-weight: 100 900; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #212121 center/cover; }
+  .chip { position: absolute; right: 96px; top: 54px;              /* 48 x 27 dp overscan-safe margin */
+    background: rgba(0,0,0,.55); border-radius: calc(18px * var(--k));
+    padding: calc(9px * var(--k)) calc(16px * var(--k)) calc(10px * var(--k));
+    font-family: RobotoTV; color: #fff; text-align: center;
+    text-shadow: 0 1px calc(5px * var(--k)) rgba(0,0,0,.55); }
+  .time { font-weight: 300; font-size: calc(28px * var(--k)); line-height: 1.1; letter-spacing: .2px; }
+  .rule { position: relative; height: calc(6px * var(--k)); margin: calc(4px * var(--k)) 0 calc(5px * var(--k)); }
+  /* the divider: a lens, thickest and brightest at the centre, fading out at both ends */
+  .rule::before, .rule::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-radius: 50%; transform: translateY(-50%); }
+  .rule::before { height: calc(6px * var(--k)); background: linear-gradient(90deg, transparent, rgba(255,255,255,.22) 50%, transparent); } /* halo */
+  .rule::after  { height: calc(2px * var(--k)); background: linear-gradient(90deg, transparent, rgba(255,255,255,.95) 50%, transparent); } /* core */
+  .detail { font-weight: 400; font-size: calc(18px * var(--k)); line-height: 1.15; color: rgba(255,255,255,.82); white-space: nowrap; }
+  .detail.amber { color: #FFD43B; }  /* yellow */
+  /* width = the longer of the two lines, so the chip never jumps when they swap */
+  .sizer { visibility: hidden; height: 0; overflow: hidden; }
+</style></head>
+<body>
+<div class="chip" id="chip">
+  <div class="time" id="time"></div>
+  <div class="rule"></div>
+  <div class="detail" id="detail"></div>
+  <div class="detail sizer" id="sizerA"></div><div class="detail sizer" id="sizerB"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.body.style.backgroundImage = q.get('bg') ? `url(${q.get('bg')})` : 'none';
+  document.documentElement.style.setProperty('--k', {S: .8, M: 1, L: 1.25}[q.get('size') || 'M']);
+  const session = q.get('session') || 'Session 42m', today = q.get('today') || 'Today 1h 15m';
+  time.textContent = q.get('time') || '9:26 AM';
+  detail.textContent = q.get('line') === 'today' ? today : session;
+  if (q.get('amber')) detail.classList.add('amber');
+  sizerA.textContent = session; sizerB.textContent = today;
+  const r = chip.getBoundingClientRect();
+  document.title = `${Math.round(r.width)}x${Math.round(r.height)}`;
+</script>
+</body></html>

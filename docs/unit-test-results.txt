@@ -1,0 +1,64 @@
+AppOrderingTest: 8 tests, 0 failed
+  ok   mostUsed_decaysOldLaunches
+  ok   noSignalsAtAll_isPureAlphabetical
+  ok   mostUsed_countsALaunchSeenByBothSourcesOnce
+  ok   withoutUsageAccess_fallsBackToOwnRecords
+  ok   ties_breakByRecencyThenLabel
+  ok   lastOpened_usesMaxOfLauncherRecordAndSystemUsage
+  ok   decayedScore_halvesEverySevenDays
+  ok   neverOpenedAppsGoLast_alphabeticalIgnoringCase
+BackdropTest: 10 tests, 0 failed
+  ok   sameHourSameBoot_keepsPhoto
+  ok   forceNext_advances
+  ok   deletedCurrentPhoto_movesOnImmediately
+  ok   emptyFolder_noPhoto
+  ok   legibilityFormulas_matchPreparePy
+  ok   firstRun_picksAPhoto
+  ok   hourSlotFollowsLocalTime
+  ok   newHourOrReboot_changesPhoto
+  ok   everyPhotoOncePerCycle_andNoBackToBackRepeatAcrossCycles
+  ok   addedPhotos_joinThisCycle_deletedOnesLeave
+ContinueMergeTest: 8 tests, 0 failed
+  ok   history_jsonRoundTrip
+  ok   tier2DedupesOnPackageAndTitle
+  ok   tiesGoToTier1
+  ok   emptyInputs_emptyRow
+  ok   history_recordReplacesSameShowAndMovesItFirst
+  ok   tier2OnlyForAppsWithoutTier1Rows
+  ok   history_keeps20AndExpiresAfter30Days
+  ok   mergedByRecency_keepingTier1Order
+ScreenTimeTest: 15 tests, 0 failed
+  ok   chipShiftsEveryFiveMinutes_inwardOnly
+  ok   smartMode_thirtySecondDebounce_peeks_andThresholdOverride
+  ok   failureGuard_twoInFiveMinutesSwitchesOff
+  ok   elevenMinuteGap_startsNewSession
+  ok   oneAm_belongsToPreviousDay
+  ok   sessionCrossing4am_keepsSession_resetsToday
+  ok   restoreAfterProcessDeath_losesAtMostAMinute
+  ok   screensaver_pausesCounting_withoutEndingSession
+  ok   resetToday_keepsSession
+  ok   thresholds_turnEachLineYellow_defaultsOneAndTwoHours
+  ok   formatting
+  ok   wakesOnTheMinute_andAtTheEndOfAPeek
+  ok   alternation_everyMinute_andEqualValuesShowSessionOnly
+  ok   restoreAfterLongGapOrNextDay
+  ok   nineMinuteGap_continuesSession
+TvRulesTest: 5 tests, 0 failed
+  ok   lastOpenedStreamingServiceComesFirst
+  ok   noPorts_fallsBackToSystemTunersOnly
+  ok   neverOpened_followsPreferredList_thenAlphabetical
+  ok   haierInputs_becomeLiveTvPlusPorts
+  ok   appFilter_dropsSystemPhoneLaunchersAndExcluded
+WatchNextLogicTest: 5 tests, 0 failed
+  ok   ordersByTypeThenEngagementDescending
+  ok   progressFromPositionAndDuration
+  ok   dropsRowsWithNeitherTitleNorArt
+  ok   episodeLineFormats
+  ok   dropsNonBrowsableRows
+WeatherAndInputsTest: 5 tests, 0 failed
+  ok   inputsInFixedOrder
+  ok   wmoCodes
+  ok   ssidCleanup
+  ok   parsesOpenMeteo
+  ok   timeLeftLabels
+TOTAL 56 tests, 0 failed

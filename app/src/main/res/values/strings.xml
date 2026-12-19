@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CleanHome</string>
+    <string name="listener_label">CleanHome media history</string>
+    <string name="overlay_service_label">CleanHome screen time</string>
+    <string name="overlay_service_description">Shows the time and how long the TV has been on in a small chip in the corner, over other apps. It reads nothing on screen and doesn\'t see your remote.</string>
+</resources>
